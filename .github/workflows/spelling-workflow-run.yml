@@ -32,9 +32,9 @@ jobs:
     steps:
       - name: Dispatch
         id: dispatch
-        uses: check-spelling/check-spelling@main
+        uses: check-spelling/check-spelling@prerelease
         with:
-          spell_check_this: check-spelling/spell-check-this@main
+          spell_check_this: check-spelling/spell-check-this@prerelease
           task: followup
           experimental_apply_changes_via_bot: ${{ contains(github.event_name, 'pull_request') && 1 || 0 }}
           run-id: ${{ github.event.workflow_run.id }}
@@ -50,7 +50,7 @@ jobs:
     if: ${{ needs.dispatcher.outputs.followup && contains(needs.dispatcher.outputs.trigger, 'pull_request') }}
     steps:
       - name: Report
-        uses: check-spelling/check-spelling@main
+        uses: check-spelling/check-spelling@prerelease
         with:
           task: ${{ needs.dispatcher.outputs.followup }}
           experimental_apply_changes_via_bot: 1
@@ -67,7 +67,7 @@ jobs:
       security-events: write
     steps:
       - name: Report
-        uses: check-spelling/check-spelling@main
+        uses: check-spelling/check-spelling@prerelease
         with:
           task: ${{ needs.dispatcher.outputs.followup }}
           run-id: ${{ github.event.workflow_run.id }}
@@ -83,7 +83,7 @@ jobs:
       security-events: write
     steps:
       - name: Report
-        uses: check-spelling/check-spelling@main
+        uses: check-spelling/check-spelling@prerelease
         with:
           task: ${{ needs.dispatcher.outputs.followup }}
           run-id: ${{ github.event.workflow_run.id }}
