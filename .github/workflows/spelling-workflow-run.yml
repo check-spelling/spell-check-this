@@ -52,17 +52,15 @@ jobs:
       - name: Report
         uses: check-spelling/check-spelling@main
         with:
-          spell_check_this: check-spelling/spell-check-this@main
           task: ${{ needs.dispatcher.outputs.followup }}
           experimental_apply_changes_via_bot: 1
           run-id: ${{ github.event.workflow_run.id }}
-          use_sarif: 1
 
   push:
     name: Report (Push)
     runs-on: ubuntu-slim
     needs: dispatcher
-    if: ${{ needs.dispatcher.outputs.followup && ! contains(needs.dispatcher.outputs.trigger, 'pull_request') }}
+    if: ${{ needs.dispatcher.outputs.followup && needs.dispatcher.outputs.trigger == 'push' }}
     permissions:
       actions: read
       contents: write
@@ -71,7 +69,22 @@ jobs:
       - name: Report
         uses: check-spelling/check-spelling@main
         with:
-          spell_check_this: check-spelling/spell-check-this@main
+          task: ${{ needs.dispatcher.outputs.followup }}
+          run-id: ${{ github.event.workflow_run.id }}
+          use_sarif: 1
+
+  merge-group:
+    name: Report (Queue)
+    runs-on: ubuntu-slim
+    needs: dispatcher
+    if: ${{ needs.dispatcher.outputs.followup && needs.dispatcher.outputs.trigger == 'merge_group' }}
+    permissions:
+      actions: read
+      security-events: write
+    steps:
+      - name: Report
+        uses: check-spelling/check-spelling@main
+        with:
           task: ${{ needs.dispatcher.outputs.followup }}
           run-id: ${{ github.event.workflow_run.id }}
           use_sarif: 1
